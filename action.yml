@@ -1,0 +1,52 @@
+name: 'UCP Profile Validator'
+description: 'Validate UCP (Universal Commerce Protocol) profiles and check AI readiness scores in your CI/CD pipeline'
+author: 'UCP.tools'
+
+branding:
+  icon: 'check-circle'
+  color: 'green'
+
+inputs:
+  domain:
+    description: 'Domain to validate (e.g., mystore.com)'
+    required: true
+  fail-on-grade:
+    description: 'Fail if grade is this value or worse (A/B/C/D/F). E.g., "D" fails on D or F.'
+    required: false
+    default: ''
+  fail-on-score:
+    description: 'Fail if AI readiness score is below this number (0-100)'
+    required: false
+    default: ''
+  comment:
+    description: 'Post results as a PR comment (true/false)'
+    required: false
+    default: 'true'
+  api-key:
+    description: 'API key for authenticated requests (optional, for future use)'
+    required: false
+    default: ''
+  api-url:
+    description: 'API base URL (override for testing)'
+    required: false
+    default: 'https://api.ucptools.dev'
+  token:
+    description: 'GitHub token for PR comments (defaults to GITHUB_TOKEN)'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  score:
+    description: 'AI readiness score (0-100)'
+  grade:
+    description: 'AI readiness grade (A/B/C/D/F)'
+  ucp-found:
+    description: 'Whether a UCP profile was found (true/false)'
+  passed:
+    description: 'Whether the validation passed all thresholds (true/false)'
+  result-json:
+    description: 'Full validation result as JSON string'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
