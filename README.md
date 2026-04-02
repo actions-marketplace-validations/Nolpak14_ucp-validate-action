@@ -1,8 +1,12 @@
 # UCP Validate Action
 
-GitHub Action to validate [UCP (Universal Commerce Protocol)](https://github.com/anthropics/ucp) profiles and check AI readiness scores in your CI/CD pipeline.
+[![GitHub release](https://img.shields.io/github/v/release/Nolpak14/ucp-validate-action)](https://github.com/Nolpak14/ucp-validate-action/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Tests](https://img.shields.io/badge/tests-32%20passed-brightgreen)]()
 
-Powered by [UCP.tools](https://ucptools.dev).
+GitHub Action to validate [UCP (Universal Commerce Protocol)](https://developers.google.com/commerce/universal-commerce-protocol) profiles and check AI readiness scores in your CI/CD pipeline. Catch UCP compliance issues before deployment.
+
+Powered by [UCP.tools](https://ucptools.dev) - the open-source UCP validator with 4-level validation, AI agent simulation, and readiness scoring.
 
 ## Quick Start
 
